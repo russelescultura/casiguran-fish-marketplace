@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  nextjs:
+    build: .
+    container_name: fishmart-app
+    ports:
+      - "3000:3000"
+    environment:
+      # Point Prisma/Next.js to host XAMPP MySQL from inside Docker
+      DATABASE_URL: mysql://root:@host.docker.internal:3306/casiguran_fish_db
+
+  # Local MySQL via XAMPP is used; disable bundled MySQL service
+  mysql:
+    image: mysql:8
+    container_name: fishmartfi
+    profiles: ["disabled"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: casiguran_fish_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
